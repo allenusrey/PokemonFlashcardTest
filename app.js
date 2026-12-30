@@ -1,7 +1,6 @@
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js')
     .then(() => navigator.serviceWorker.ready)
-    .then(() => alert('Offline ready'))
     .catch(err => alert('Service worker failed: ' + err));
 } else {
   alert('Service workers not supported here');
