@@ -1,0 +1,49 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<style>
+.flex{
+	display:flex;
+	gap:5px;
+}
+.vbox{
+	flex-direction:column;
+}
+.hbox{
+	flex-direction:row;
+}
+.btn{
+	width:100%;
+}
+#sprite_image{
+	width:100%;
+	aspect-ratio:1;
+	background:url("spritesheet.png") no-repeat;
+	background-size: 2500% 2600%;
+	image-rendering: pixelated;
+}
+</style>
+<script src="nationaldex.js"></script>
+
+<body>
+	<div id="top_container" class="flex vbox">
+		<div id="sprite_image"></div>
+		<div id="name_box" style="font-size:16pt;text-align:center;"></div>
+		<button id="toggle_name" class="btn" onclick="toggleName()">Show/Hide Name</button>
+		<div id="btn_container" class="flex hbox">
+			<button id="prev_btn" class="btn" onclick="previous()">Prev</button>
+			<button id="next_btn" class="btn" onclick="next()">Next</button>
+		</div>
+		<div id="flash_counter" style="text-align:center;"></div>
+	</div>
+</body>
+<script src="app.js"></script>
+<script>
+
+
+</script>
+</html>
