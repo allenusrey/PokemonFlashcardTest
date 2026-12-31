@@ -1,14 +1,49 @@
 <!DOCTYPE HTML>
 <html>
 <head>
-<link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-</head>
 <style>
+body{
+	margin:0;
+	min-height:100dvh;
+	overflow:hidden;
+	padding:4px;
+}
+.ribbon{
+	flex-shrink:0;
+	padding:3px;
+}
+#top_container{
+	background-color:#cf465d;
+	height:100dvh;
+}
+#dex_grid{
+	overflow-y:scroll;
+}
+.container{
+	max-width:500px;
+	margin:0 auto;
+	height:100dvh;
+}
+.grid{
+	padding:4px;
+	display:grid;
+	gap:3px;
+}
 .flex{
 	display:flex;
-	gap:5px;
+	gap:2px;
+}
+.flex-grow-item{
+	flex: 1;
+}
+.three{
+	--cols:3;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.five{
+	--cols:5;
+	grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 .vbox{
 	flex-direction:column;
@@ -16,34 +51,45 @@
 .hbox{
 	flex-direction:row;
 }
-.btn{
-	width:100%;
-}
-#sprite_image{
-	width:100%;
+.sprite_display{
 	aspect-ratio:1;
 	background:url("spritesheet.png") no-repeat;
 	background-size: 2500% 2600%;
 	image-rendering: pixelated;
 }
+.namebox{
+	background-color:white;
+	text-align:center;
+	flex-grow:0;
+	font-size: calc(2.5rem / var(--cols));
+	min-width: 0;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.entry{
+	border:3px solid gray;
+	
+}
+.text-input{
+	font-size:clamp(16px, 2rem);
+}
+table, th, td {
+  border: 1px solid black;
+  border-collapse: collapse;
+}
 </style>
-<script src="nationaldex.js"></script>
-
-<body>
-	<div id="top_container" class="flex vbox">
-		<div id="sprite_image"></div>
-		<div id="name_box" style="font-size:16pt;text-align:center;"></div>
-		<button id="toggle_name" class="btn" onclick="toggleName()">Show/Hide Name</button>
-		<div id="btn_container" class="flex hbox">
-			<button id="prev_btn" class="btn" onclick="previous()">Prev</button>
-			<button id="next_btn" class="btn" onclick="next()">Next</button>
-		</div>
-		<div id="flash_counter" style="text-align:center;"></div>
-	</div>
-</body>
-<script src="app.js"></script>
+</head>
+<body id="body"></body>
+<script src="./nationaldex.js"></script>
+<script src="./app.js"></script>
+<script src="./home.js"></script>
+<script src="./pokedex.js"></script>
+<script src="./flash.js"></script>
+<script src="./quiz.js"></script>
+<script src="./results.js"></script>
 <script>
-
-
+	const home = new HomeScreen();
+	home.renderScreen(document.getElementById("body"));
 </script>
 </html>

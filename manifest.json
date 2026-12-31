@@ -1,6 +1,6 @@
 {
 	"name": "Pokémon Flashcards",
-	"short_name": "PokéCards",
+	"short_name": "pokemonflashcards",
 	"start_url": "./",
 	"scope": "./",
 	"display": "standalone",

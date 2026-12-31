@@ -1,10 +1,15 @@
 // Change the version whenever you update any file
-const CACHE = 'pokecards-v1';
+const CACHE = 'pokemonflashcards-v1';
 
 const FILES = [
 	'./',
 	'index.html',
 	'app.js',
+	'home.js',
+	'pokedex.js',
+	'flash.js',
+	'results.js',
+	'quiz.js',
 	'nationaldex.js',
 	'manifest.json',
 	'spritesheet.png',
@@ -22,7 +27,7 @@ self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
     await Promise.all(keys
-      .filter(k => k.startsWith('pokecards-') && k !== CACHE)
+      .filter(k => k.startsWith('pokemonflashcards-') && k !== CACHE)
       .map(k => caches.delete(k)));
   })());
 });

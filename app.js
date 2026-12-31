@@ -1,37 +1,40 @@
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js')
-    .then(() => navigator.serviceWorker.ready)
-    .catch(err => alert('Service worker failed: ' + err));
-} else {
-  alert('Service workers not supported here');
+//global assets
+const genstr = ["GEN I", "GEN II", "GEN III", "GEN IV", "GEN V"];
+const genminmax = [[1,151], [152,251], [252, 386], [387,493], [494,649]];
+
+class Screen{
+	constructor(id){this.self = document.createElement("div"); this.self.id = id; this.self.classList.add("container");}
+	init(){}
+	getSelf(){return this.self;}
+	renderScreen(parent){parent.appendChild(this.self);}
+	removeScreen(parent){parent.removeChild(this.self);}
 }
 
-const GEN1 = [1, 151];
-const GEN2 = [152, 251];
-const GEN3 = [252, 386];
-const GEN4 = [387, 493];
-const GEN5 = [494, 649];
+function changeScreens(currentScreen, screenTo){
+	currentScreen.removeScreen(document.getElementById("body"));
+	screenTo.renderScreen(document.getElementById("body"));
+}
 
-let gen_list = [GEN1, GEN2, GEN3, GEN4, GEN5];
-let dexnums = shuffleInPlace(makeNumberArray(gen_list));
-let current = 0;
+function showSprite(dexno, display){
+	const col = (dexno - 1) % 25;
+	const row = Math.ceil(dexno/25)-1;
+	display.style.backgroundPosition =`${col / 24 * 100}% ${row / 25 * 100}%`;
+}
 
-const prev = document.getElementById("prev_btn");
-const nxt = document.getElementById("next_btn");
-const namebox = document.getElementById("name_box");
-const counter = document.getElementById("flash_counter");
-const spritedisp = document.getElementById("sprite_image");
-
-function makeNumberArray(genlist){
-	let dexnos = [];
-	for(gen of gen_list){
-		let genmin = gen[0];
-		let genmax = gen[1];
-		for(let i = genmin; i <= genmax; i++){
-			dexnos.push(i);
+function makeExpandedDexList(checks){
+	let expandedArr = [];
+	for(let i=0; i<checks.length; i++){
+		if(!checks[i]){}//do nothing and skip for unchecked generation
+		else{
+			let currentgen = genminmax[i];
+			let genmin = currentgen[0];
+			let genmax = currentgen[1];
+			for(let j=genmin; j<=genmax; j++){
+				expandedArr.push(j);
+			}
 		}
 	}
-	return dexnos;
+	return expandedArr;
 }
 
 function shuffleInPlace(array) {
@@ -41,32 +44,3 @@ function shuffleInPlace(array) {
 	}
 	return array;
 }
-
-function showSprite(dex){
-	const col = (dex - 1) % 25;
-	const row = Math.ceil(dex/25)-1;
-	spritedisp.style.backgroundPosition =`${col / 24 * 100}% ${row / 25 * 100}%`;
-	namebox.textContent = `#${dex}: ${NatDex[dex]}`;
-	counter.textContent = `${current+1}/${dexnums.length}`;
-	namebox.style.visibility = 'hidden';
-}
-
-function next(){
-	current++;
-	prev.disabled = false;
-	showSprite(dexnums[current]);
-	if(current <= 0){nxt.disabled = true;}
-}
-
-function previous(){
-	current--;
-	nxt.disabled = false;
-	showSprite(dexnums[current]);
-	if(current <= 0){prev.disabled = true;}
-}
-
-function toggleName(){
-	namebox.style.visibility = (namebox.style.visibility === 'hidden') ? 'visible' : 'hidden';
-}
-
-showSprite(dexnums[current]);
